@@ -120,7 +120,7 @@ impl RssFetcher {
       Ok(feed) => {
         for entry in feed.entries {
           let published_timestamp = entry.published
-            .map(|dt| dt.timestamp() as u64)
+            .map(|dt| u64::try_from(dt.timestamp().as_second()).unwrap_or_default())
             .unwrap_or(0);
           
           let title = entry.title
@@ -175,7 +175,7 @@ impl RssFetcher {
       Ok(feed) => {
         for entry in feed.entries.into_iter().take(10) {
           let published_timestamp = entry.published
-            .map(|dt| dt.timestamp() as u64)
+            .map(|dt| u64::try_from(dt.timestamp().as_second()).unwrap_or_default())
             .unwrap_or_else(|| {
               SystemTime::now()
                 .duration_since(UNIX_EPOCH)

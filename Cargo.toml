@@ -1,6 +1,6 @@
 [package]
 name = "rarity"
-version = "1.2.4"
+version = "1.2.5"
 authors = ["Miezhiko"]
 repository = "https://github.com/Miezhiko/Rarity"
 readme = "README.md"
@@ -8,7 +8,7 @@ keywords = ["discord", "bot"]
 edition = "2021"
 description = "Rarity discord bot"
 license = "QUADROBER"
-rust-version = "1.80.0"
+rust-version = "1.89.0"
 
 [features]
 default = []
@@ -31,10 +31,10 @@ regex = "*"
 rand = "*"
 smallvec = "*"
 async-recursion = "*"
-feed-rs = "*"
+feed-rs = "3.1"
 tiktoken-rs = "*"
 encoding_rs = "*"
-base64 = "*"
+base64 = "0.23"
 
 [dependencies.rustls]
 version = "*"
@@ -46,7 +46,7 @@ branch = "main"
 features = ["builder"]
 
 [dependencies.reqwest]
-version = "*"
+version = "0.13"
 features = ["json", "blocking", "gzip", "brotli", "deflate", "socks"]
 
 [dependencies.tokio]
