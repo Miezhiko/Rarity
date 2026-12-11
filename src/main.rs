@@ -59,7 +59,7 @@ fn connect_shard(id: ShardId) -> Shard {
 
 #[tokio::main(worker_threads=16)]
 async fn main() -> anyhow::Result<()> {
-  rustls::crypto::ring::default_provider()
+  rustls::crypto::aws_lc_rs::default_provider()
       .install_default()
       .expect("Failed to install crypto provider");
 
